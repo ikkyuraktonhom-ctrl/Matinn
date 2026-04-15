@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ลูกหมูสามตัว - ระบบสั่งอาหาร</title>
+<style>
+body { font-family: Arial; background:#fff5f5; }
+h1 { text-align:center; }
+.container { width:90%; margin:auto; }
+.menu { border:1px solid #ccc; padding:10px; margin:10px 0; background:white; }
+button { padding:5px 10px; }
+.order-box { background:#fff; padding:10px; margin-top:20px; }
+</style>
+</head>
+
+<body>
+<h1>ร้านลูกหมูสามตัว 🐷🐷🐷</h1>
+
+<div class="container">
+
+<label>เลือกโต๊ะ:</label>
+<select id="table">
+<option>โต๊ะ 1</option><option>โต๊ะ 2</option><option>โต๊ะ 3</option><option>โต๊ะ 4</option><option>โต๊ะ 5</option><option>โต๊ะ 6</option><option>โต๊ะ 7</option><option>โต๊ะ 8</option><option>โต๊ะ 9</option><option>โต๊ะ 10</option><option>โต๊ะ 11</option><option>โต๊ะ 12</option><option>โต๊ะ 13</option><option>โต๊ะ 14</option><option>โต๊ะ 15</option>
+</select>
+
+<h2>หมูกระทะ</h2>
+<div class="menu">
+<button onclick="addItem('เซ็ตเล็ก',299)">เซ็ตเล็ก 299</button>
+<button onclick="addItem('เซ็ตกลาง',399)">เซ็ตกลาง 399</button>
+<button onclick="addItem('เซ็ตใหญ่',499)">เซ็ตใหญ่ 499</button>
+<button onclick="addItem('เซ็ตแม่หมู',599)">เซ็ตแม่หมู 599</button>
+<button onclick="addItem('เซ็ตพ่อหมู',699)">เซ็ตพ่อหมู 699</button>
+</div>
+
+<h2>เครื่องดื่ม</h2>
+<div class="menu">
+<button onclick="addItem('น้ำเปล่าขวดเล็ก',10)">น้ำเปล่าขวดเล็ก 10</button>
+<button onclick="addItem('น้ำเปล่าขวดใหญ่',20)">น้ำเปล่าขวดใหญ่ 20</button>
+<button onclick="addItem('เป๊ปซี่',40)">เป๊ปซี่ 40</button>
+<button onclick="addItem('โค๊ก',40)">โค๊ก 40</button>
+<button onclick="addItem('น้ำเขียว',40)">น้ำเขียว 40</button>
+<button onclick="addItem('น้ำแดง',40)">น้ำแดง 40</button>
+<button onclick="addItem('น้ำส้ม',40)">น้ำส้ม 40</button>
+<button onclick="addItem('สไปร์ท',40)">สไปร์ท 40</button>
+<button onclick="addItem('น้ำแข็ง',10)">น้ำแข็ง 10</button>
+</div>
+
+<h2>ข้าวผัด</h2>
+<div class="menu">
+<button onclick="addItem('ข้าวผัดหมูเล็ก',70)">หมูเล็ก 70</button>
+<button onclick="addItem('ข้าวผัดหมูใหญ่',140)">หมูใหญ่ 140</button>
+<button onclick="addItem('ข้าวผัดกุ้งเล็ก',80)">กุ้งเล็ก 80</button>
+<button onclick="addItem('ข้าวผัดกุ้งใหญ่',160)">กุ้งใหญ่ 160</button>
+<button onclick="addItem('ข้าวผัดทะเล',160)">ทะเล 160</button>
+<button onclick="addItem('ข้าวผัดรวมมิตร',160)">รวมมิตร 160</button>
+</div>
+
+<h2>เพิ่มเติม</h2>
+<div class="menu">
+<button onclick="addItem('เพิ่มถ่าน',20)">เพิ่มถ่าน 20</button>
+<button onclick="addItem('เปลี่ยนเตา',60)">เปลี่ยนเตา 60</button>
+</div>
+
+<div class="order-box">
+<h2>รายการที่สั่ง</h2>
+<ul id="orderList"></ul>
+<p>รวมเงิน: <span id="total">0</span> บาท</p>
+
+<textarea id="note" placeholder="หมายเหตุ เช่น แพ้อาหาร"></textarea><br><br>
+
+<button onclick="submitOrder()">ส่งออเดอร์</button>
+</div>
+
+</div>
+
+<script>
+let total = 0;
+
+function addItem(name, price){
+    let li = document.createElement("li");
+    li.textContent = name + " - " + price + " บาท";
+    document.getElementById("orderList").appendChild(li);
+
+    total += price;
+    document.getElementById("total").textContent = total;
+}
+
+function submitOrder(){
+    let table = document.getElementById("table").value;
+    let note = document.getElementById("note").value;
+
+    alert("ส่งออเดอร์เรียบร้อย\n" + table + "\nรวม: " + total + " บาท\nหมายเหตุ: " + note);
+}
+</script>
+
+</body>
+</html>
